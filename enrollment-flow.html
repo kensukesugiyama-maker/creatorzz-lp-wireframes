@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CREATOR'ZZ｜入会フロー全体</title>
+  <style>
+    :root {
+      --bg: #0e0e12;
+      --surface: #16161d;
+      --surface2: #1e1e28;
+      --border: #2a2a38;
+      --accent: #7c5cfc;
+      --accent-light: #9b82ff;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --red: #f87171;
+      --blue: #60a5fa;
+      --pink: #f472b6;
+      --text: #e4e4ed;
+      --text-muted: #8888a4;
+      --radius: 12px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 0 0 80px;
+    }
+
+    .header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: linear-gradient(180deg, #1a1a2e 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      background: linear-gradient(135deg, var(--accent-light), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header p {
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-size: .95rem;
+    }
+    .header .subtitle {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 6px 18px;
+      border-radius: 20px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      font-size: .82rem;
+      color: var(--text-muted);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .phase {
+      margin-top: 48px;
+    }
+    .phase-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      border-radius: 24px;
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .06em;
+      margin-bottom: 20px;
+    }
+    .phase-label.sales {
+      background: rgba(96, 165, 250, .12);
+      color: var(--blue);
+      border: 1px solid rgba(96, 165, 250, .25);
+    }
+    .phase-label.onboarding {
+      background: rgba(124, 92, 252, .12);
+      color: var(--accent-light);
+      border: 1px solid rgba(124, 92, 252, .25);
+    }
+
+    .phase-desc {
+      color: var(--text-muted);
+      font-size: .88rem;
+      margin-bottom: 24px;
+      padding-left: 4px;
+    }
+
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 0 16px;
+      margin-bottom: 0;
+    }
+
+    .step-line {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .step-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: .72rem;
+      flex-shrink: 0;
+      border: 2px solid;
+      z-index: 1;
+    }
+    .step-dot.manual { background: rgba(96,165,250,.15); border-color: var(--blue); color: var(--blue); }
+    .step-dot.auto   { background: rgba(52,211,153,.15); border-color: var(--green); color: var(--green); }
+    .step-dot.user   { background: rgba(251,191,36,.15); border-color: var(--yellow); color: var(--yellow); }
+    .step-dot.ops    { background: rgba(244,114,182,.15); border-color: var(--pink); color: var(--pink); }
+
+    .step-connector {
+      width: 2px;
+      flex: 1;
+      min-height: 20px;
+      background: var(--border);
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      transition: border-color .2s;
+    }
+    .step-card:hover {
+      border-color: var(--accent);
+    }
+
+    .step-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-card h3 .badge {
+      font-size: .7rem;
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .badge.manual { background: rgba(96,165,250,.15); color: var(--blue); }
+    .badge.auto   { background: rgba(52,211,153,.15); color: var(--green); }
+    .badge.user   { background: rgba(251,191,36,.15); color: var(--yellow); }
+    .badge.ops    { background: rgba(244,114,182,.15); color: var(--pink); }
+
+    .step-card p {
+      color: var(--text-muted);
+      font-size: .88rem;
+    }
+
+    .step-card .details {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: var(--surface2);
+      border-radius: 8px;
+      font-size: .84rem;
+      color: var(--text-muted);
+    }
+    .step-card .details ul {
+      list-style: none;
+      padding: 0;
+    }
+    .step-card .details li {
+      padding: 3px 0;
+      padding-left: 16px;
+      position: relative;
+    }
+    .step-card .details li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--accent-light);
+      font-weight: 700;
+    }
+
+    .handoff {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      margin: 8px 0 24px 76px;
+      background: linear-gradient(135deg, rgba(124,92,252,.08), rgba(244,114,182,.08));
+      border: 1px dashed rgba(124,92,252,.35);
+      border-radius: var(--radius);
+      font-size: .88rem;
+      color: var(--accent-light);
+      font-weight: 600;
+    }
+    .handoff-icon {
+      font-size: 1.3rem;
+    }
+
+    .gate {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 24px;
+      margin: 4px 0 20px 76px;
+      background: rgba(251,191,36,.06);
+      border: 1px dashed rgba(251,191,36,.3);
+      border-radius: var(--radius);
+      font-size: .85rem;
+      color: var(--yellow);
+      font-weight: 600;
+    }
+
+    .template-section {
+      margin-top: 56px;
+    }
+    .template-section h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      padding-left: 4px;
+      color: var(--text);
+    }
+
+    .template {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .template::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      border-radius: var(--radius) 0 0 var(--radius);
+    }
+    .template.t1::before { background: var(--accent); }
+    .template.t2::before { background: var(--green); }
+    .template.t3::before { background: var(--pink); }
+
+    .template h4 {
+      font-size: .92rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .template h4 .step-ref {
+      font-size: .72rem;
+      padding: 2px 8px;
+      background: var(--surface2);
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .template .msg {
+      white-space: pre-line;
+      font-size: .88rem;
+      line-height: 1.85;
+      color: var(--text-muted);
+      padding: 16px 20px;
+      background: var(--surface2);
+      border-radius: 8px;
+    }
+    .template .msg .placeholder {
+      color: var(--accent-light);
+      font-weight: 600;
+    }
+
+    .tbd {
+      margin-top: 48px;
+      padding: 20px 24px;
+      background: rgba(248,113,113,.06);
+      border: 1px dashed rgba(248,113,113,.3);
+      border-radius: var(--radius);
+    }
+    .tbd h3 {
+      color: var(--red);
+      font-size: .95rem;
+      margin-bottom: 6px;
+    }
+    .tbd p {
+      color: var(--text-muted);
+      font-size: .86rem;
+    }
+
+    .footer {
+      margin-top: 64px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: .78rem;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 24px;
+      justify-content: center;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .8rem;
+      color: var(--text-muted);
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .legend-dot.manual { background: var(--blue); }
+    .legend-dot.auto   { background: var(--green); }
+    .legend-dot.user   { background: var(--yellow); }
+    .legend-dot.ops    { background: var(--pink); }
+
+    @media (max-width: 640px) {
+      .header h1 { font-size: 1.4rem; }
+      .step { grid-template-columns: 44px 1fr; gap: 0 10px; }
+      .step-dot { width: 30px; height: 30px; font-size: .65rem; }
+      .step-card { padding: 16px 18px; }
+      .handoff, .gate { margin-left: 54px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>CREATOR'ZZ</h1>
+  <p>入会フロー全体</p>
+  <div class="subtitle">面談予約 → Discord参加まで</div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot manual"></div>営業 / マネージャー（手動）</div>
+    <div class="legend-item"><div class="legend-dot auto"></div>自動（LINE配信）</div>
+    <div class="legend-item"><div class="legend-dot user"></div>入会者</div>
+    <div class="legend-item"><div class="legend-dot ops"></div>運営</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ===== PHASE 1 ===== -->
+  <div class="phase">
+    <div class="phase-label sales">PHASE 1　営業フェーズ</div>
+    <p class="phase-desc">全て営業が担当</p>
+
+    <!-- S1 -->
+    <div class="step">
+      <div class="step-line">
+        <div class="step-dot manual">S1</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card">
+        <h3>面談予約 ＋ LINEリマインド <span class="badge manual">営業｜手動</span></h3>
+        <p>予約時・3日前・前日・当日・直前の各タイミングでLINEリマインドを送付する</p>
+      </div>
+    </div>
+
+    <!-- S2 -->
+    <div class="step">
+      <div class="step-line">
+        <div class="step-dot manual">S2</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card">
+        <h3>アポ（面談） <span class="badge manual">営業｜手動</span></h3>
+        <p>営業資料・トークスクリプトをもとにSPIN話法で面談を実施。即決を目指す</p>
+      </div>
+    </div>
+
+    <!-- S3 -->
+    <div class="step">
+      <div class="step-line">
+        <div class="step-dot manual">S3</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card">
+        <h3>契約 <span class="badge manual">営業｜手動</span></h3>
+        <p>顧客情報フォーム送信 → 契約書作成 → GMOサインで電子署名 → web郵便で書面送付</p>
+        <div class="details">
+          <ul>
+            <li>個人契約：web速達（クーリングオフ抑制）</li>
+            <li>法人契約：webレター</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- S4 -->
+    <div class="step">
+      <div class="step-line">
+        <div class="step-dot manual">S4</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card">
+        <h3>支払い手続き <span class="badge manual">営業｜手動</span></h3>
+        <p>顧客の状況に合わせて支払い方法を選択・手続きを完了させる</p>
+        <div class="details">
+          <ul>
+            <li>銀行振込：CSに請求書発行依頼</li>
+            <li>クレジットカード：SBPで決済リンクを発行・送付</li>
+            <li>信販（ライフティ / CBS / 日本プラム / ビジネスパートナー）</li>
+            <li>自社信販：頭金入金 ＋ ロボットペイメントで口座設定</li>
+            <li>後払い（バモス）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Handoff -->
+  <div class="handoff">
+    <span class="handoff-icon">🤝</span>
+    営業 → マネージャーへ引き継ぎ：契約・支払い完了後、マネージャーへ顧客情報を共有する
+  </div>
+
+  <!-- ===== PHASE 2 ===== -->
+  <div class="phase">
+    <div class="phase-label onboarding">PHASE 2　入会後フェーズ</div>
+    <p class="phase-desc">マネージャーが主担当</p>
+
+    <!-- M1 -->
+    <div class="step">
+      <div class="step-line">
+        <div class="step-dot manual">M1</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card">
+        <h3>入会者限定LINEの登録案内を送付 <span class="badge manual">マネージャー｜手動</span></h3>
+        <p>引き継ぎ確認後、当日中に案内メッセージを送る</p>
+      </div>
+    </div>
+
+    <!-- M2 -->
+    <div class="step">
+      <div class="step-line">
+        <div class="step-dot user">M2</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card">
+        <h3>入会者がLINEに登録 <span class="badge user">入会者</span></h3>
+        <p>入会者が案内に従い公式LINEへ登録する</p>
+      </div>
+    </div>
+
+    <!-- M3 -->
+    <div class="step">
+      <div class="step-line">
+        <div class="step-dot auto">M3</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card">
+        <h3>ウェルカムメッセージ＋アンケートURL送付 <span class="badge auto">自動（LINE配信）</span></h3>
+        <p>LINE登録直後に自動配信。アンケートへの回答を依頼する</p>
+      </div>
+    </div>
+
+    <!-- M4 -->
+    <div class="step">
+      <div class="step-line">
+        <div class="step-dot user">M4</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card">
+        <h3>入会者がアンケートに回答 <span class="badge user">入会者</span></h3>
+        <p>目的・年齢・性別・MBTI・スキルレベルなどを回答</p>
+      </div>
+    </div>
+
+    <!-- M5 -->
+    <div class="step">
+      <div class="step-line">
+        <div class="step-dot manual">M5</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card">
+        <h3>支払い確認 <span class="badge manual">マネージャー｜手動</span></h3>
+        <p>アンケート回答を確認後、各システムで入金・審査状況を確認する</p>
+        <div class="details">
+          <ul>
+            <li>クレカ（SBP）：管理画面の履歴検索で「決済済み」を確認</li>
+            <li>信販各社：管理画面のステータス（承認・可決）を確認</li>
+            <li>銀行振込：入金確認</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gate -->
+  <div class="gate">
+    ⚠ アンケート回答 ＋ 支払い確認、両方が完了してから次へ進む
+  </div>
+
+  <!-- Continue Phase 2 -->
+  <div class="phase" style="margin-top: 0;">
+
+    <!-- M6 -->
+    <div class="step">
+      <div class="step-line">
+        <div class="step-dot ops">M6</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card">
+        <h3>アンケート結果確認・クラス割り当て <span class="badge ops">運営｜手動</span></h3>
+        <p>運営がアンケートをもとにクラスを決定し、マネージャーに共有する</p>
+      </div>
+    </div>
+
+    <!-- M7 -->
+    <div class="step">
+      <div class="step-line">
+        <div class="step-dot manual">M7</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card">
+        <h3>Discord招待リンク送付 <span class="badge manual">マネージャー｜手動</span></h3>
+        <p>クラス確定後、速やかに招待リンクとクラスチャンネルを案内する</p>
+      </div>
+    </div>
+
+    <!-- M8 -->
+    <div class="step">
+      <div class="step-line">
+        <div class="step-dot user">M8</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card">
+        <h3>入会者がDiscordに参加・クラスchへ <span class="badge user">入会者</span></h3>
+        <p>招待リンクからDiscordに入り、担当クラスのチャンネルへ移動する</p>
+      </div>
+    </div>
+
+    <!-- M9 -->
+    <div class="step">
+      <div class="step-line">
+        <div class="step-dot manual">M9</div>
+        <div class="step-connector" style="background: transparent;"></div>
+      </div>
+      <div class="step-card">
+        <h3>顔合わせ日程調整 <span class="badge manual">マネージャー｜手動</span></h3>
+        <p>参加確認後、クラス顔合わせの日程をDiscordまたはLINEで調整する</p>
+        <div class="details">
+          <ul>
+            <li>目標：サービス提供開始日から1週間以内に実施</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Templates ===== -->
+  <div class="template-section">
+    <h2>マネージャー用 LINEテンプレート</h2>
+
+    <div class="template t1">
+      <h4>📩 LINE登録案内 <span class="step-ref">M1</span></h4>
+      <div class="msg">○○さん、CREATOR'ZZへのご入会ありがとうございます！
+担当マネージャーの△△です。
+
+まずは入会者限定の公式LINEにご登録をお願いします。
+以下のURLからご登録いただけます。
+
+【登録URL】
+<span class="placeholder">（URLをここに記載）</span>
+
+ご登録後、初回アンケートのご案内をお送りします。
+ご不明な点があればお気軽にご連絡ください！</div>
+    </div>
+
+    <div class="template t2">
+      <h4>🎉 Discord招待送付 <span class="step-ref">M7</span></h4>
+      <div class="msg">○○さん、お待たせしました！
+クラスのご案内が確定しましたので、Discordへの招待リンクをお送りします。
+
+【Discord招待リンク】
+<span class="placeholder">（リンクをここに記載）</span>
+
+参加後は「#○○クラス」チャンネルにお入りください。
+近日中にクラスメンバーとの顔合わせを予定しています。日程はまたご連絡します！</div>
+    </div>
+  </div>
+
+  <!-- TBD -->
+  <div class="tbd">
+    <h3>未確定事項</h3>
+    <p>アンケートの詳細設問内容（別途詰める）</p>
+  </div>
+
+  <div class="footer">
+    CREATOR'ZZ｜Draft v1.1 / 2026年3月
+  </div>
+
+</div>
+
+</body>
+</html>
