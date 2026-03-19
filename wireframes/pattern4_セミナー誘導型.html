@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CREATOR'ZZ — セミナー誘導型LP（パターン4）</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  body { padding-top: 52px; }
+
+  /* --- Hero --- */
+  .seminar-hero {
+    padding: 48px 20px 40px;
+    text-align: center;
+    background: linear-gradient(180deg, #F0ECFF 0%, #FAFAFE 60%);
+  }
+
+  /* --- Learn points --- */
+  .learn-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .learn-card {
+    background: #FFFFFF;
+    border: 1px solid #E8E8F0;
+    border-radius: 14px;
+    padding: 20px 16px;
+    text-align: center;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .learn-card:hover { border-color: #C8B0FF; box-shadow: 0 4px 16px rgba(123,47,247,0.08); }
+
+  .learn-card__icon { font-size: 1.75rem; margin-bottom: 10px; }
+
+  .learn-card__title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #1A1A2E;
+    margin-bottom: 4px;
+  }
+
+  .learn-card__text {
+    font-size: 0.75rem;
+    color: #666680;
+    line-height: 1.5;
+  }
+
+  /* --- Stats bar --- */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding: 32px 20px;
+    background: #F4F4FA;
+  }
+
+  .stats-item { text-align: center; }
+
+  .stats-item__number {
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #7B2FF7, #00D4FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stats-item__label {
+    font-size: 0.6875rem;
+    color: #8888A0;
+    margin-top: 2px;
+  }
+
+  /* --- Instructor --- */
+  .instructor {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .instructor__photo {
+    flex-shrink: 0;
+    width: 100px;
+    height: 100px;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .instructor__name {
+    font-size: 1.125rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .instructor__title {
+    font-size: 0.75rem;
+    color: #7B2FF7;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .instructor__bio {
+    font-size: 0.8125rem;
+    color: #666680;
+    line-height: 1.7;
+  }
+
+  /* --- Community showcase --- */
+  .community-showcase {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .community-feature {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid #E8E8F0;
+  }
+
+  .community-feature__icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(123,47,247,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+
+  .community-feature__text {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #2D2D3A;
+  }
+
+  .community-feature__sub {
+    font-size: 0.75rem;
+    color: #8888A0;
+    margin-top: 2px;
+  }
+
+  /* --- Seminar schedule --- */
+  .schedule-card {
+    max-width: 440px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border: 1px solid #E8E8F0;
+    border-radius: 20px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+
+  .schedule-card__date {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #1A1A2E;
+    margin-bottom: 4px;
+  }
+
+  .schedule-card__time {
+    font-size: 0.875rem;
+    color: #7B2FF7;
+    margin-bottom: 16px;
+  }
+
+  .schedule-card__info {
+    font-size: 0.75rem;
+    color: #8888A0;
+    line-height: 1.6;
+  }
+
+  .schedule-card__info span {
+    display: inline-block;
+    margin: 0 8px;
+  }
+
+  @media (max-width: 600px) {
+    .learn-grid { grid-template-columns: 1fr; }
+    .instructor { flex-direction: column; align-items: center; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="site-header__inner">
+    <div class="logo">CREATOR<span>'ZZ</span></div>
+    <a href="#line-cta" class="header-cta">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.271.173-.51.43-.596.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      セミナー申込
+    </a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="seminar-hero">
+  <div class="container">
+    <div class="countdown mb-24" id="countdown">
+      <div class="countdown__unit">
+        <span class="countdown__number" id="cd-days">03</span>
+        <span class="countdown__label">日</span>
+      </div>
+      <div class="countdown__unit">
+        <span class="countdown__number" id="cd-hours">12</span>
+        <span class="countdown__label">時間</span>
+      </div>
+      <div class="countdown__unit">
+        <span class="countdown__number" id="cd-mins">45</span>
+        <span class="countdown__label">分</span>
+      </div>
+      <div class="countdown__unit">
+        <span class="countdown__number" id="cd-secs">00</span>
+        <span class="countdown__label">秒</span>
+      </div>
+    </div>
+
+    <div style="margin-bottom:16px;">
+      <span class="badge badge--green">参加費 無料</span>
+      <span class="badge">先着○名限定</span>
+    </div>
+
+    <h1 class="heading-xl mb-16">
+      知識ゼロから<br>
+      <span class="text-gradient">AI動画で稼ぐ</span>方法を<br>
+      無料セミナーで公開
+    </h1>
+
+    <p class="text-body mb-32" style="max-width:460px;margin-left:auto;margin-right:auto;">
+      AI動画クリエイターとして副業・フリーランスで<br>
+      収入を得るための具体的な方法を60分で解説します。
+    </p>
+
+    <a href="#line-cta" class="cta-line" id="line-cta">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.271.173-.51.43-.596.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      LINEで無料セミナーに申し込む
+    </a>
+    <p class="cta-note">※ 顔出し不要・途中退出OK・録画配信あり</p>
+  </div>
+</section>
+
+<!-- ===== WHAT YOU'LL LEARN ===== -->
+<section class="section section--darker">
+  <div class="container">
+    <p class="text-center text-small mb-8">セミナー内容</p>
+    <h2 class="heading-lg text-center mb-32">この<span class="text-gradient">60分</span>で学べること</h2>
+
+    <div class="learn-grid">
+      <div class="learn-card">
+        <div class="learn-card__icon">🎬</div>
+        <div class="learn-card__title">AI動画制作の全体像</div>
+        <div class="learn-card__text">使うツール・制作フロー・必要な環境を一気に理解</div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card__icon">⚡</div>
+        <div class="learn-card__title">ライブ実演</div>
+        <div class="learn-card__text">目の前でプロンプト→画像→動画を生成して見せます</div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card__icon">💰</div>
+        <div class="learn-card__title">収益化ロードマップ</div>
+        <div class="learn-card__text">未経験から案件獲得までの具体的な手順を解説</div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card__icon">❓</div>
+        <div class="learn-card__title">質疑応答</div>
+        <div class="learn-card__text">あなたの疑問に講師が直接回答します</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAIN ===== -->
+<section class="section section--dark">
+  <div class="container">
+    <h2 class="heading-md text-center mb-32">こんな課題を<br>感じていませんか？</h2>
+    <div style="max-width:520px;margin:0 auto;">
+      <div class="pain-item">
+        <div class="pain-item__icon">😟</div>
+        <div><strong class="text-white">AIの進化が速すぎて、ついていけない。</strong></div>
+      </div>
+      <div class="pain-item">
+        <div class="pain-item__icon">😟</div>
+        <div><strong class="text-white">動画制作に興味はあるけど、何から始めれば？</strong></div>
+      </div>
+      <div class="pain-item">
+        <div class="pain-item__icon">😟</div>
+        <div><strong class="text-white">独学で情報を集めたけど、体系的に学べない。</strong></div>
+      </div>
+      <div class="pain-item">
+        <div class="pain-item__icon">😟</div>
+        <div><strong class="text-white">副業で稼ぎたいけど、売れるスキルがない。</strong></div>
+      </div>
+      <div class="pain-item">
+        <div class="pain-item__icon">😟</div>
+        <div><strong class="text-white">AIツールを触ってみたが、クオリティが出せない。</strong></div>
+      </div>
+    </div>
+
+    <div class="text-center mt-32">
+      <h3 class="heading-md mb-16">CREATOR'ZZなら<br><span class="text-gradient">全て解決</span>できます</h3>
+      <p class="text-body" style="max-width:440px;margin:0 auto;">
+        体系的なカリキュラム、プロ講師のサポート、仲間と学べるコミュニティ——<br>
+        3つの力で、あなたのスキル習得を加速させます。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA 2 ===== -->
+<section class="cta-band">
+  <div class="container text-center">
+    <p class="cta-band__heading">まずは無料セミナーで体験してみませんか？</p>
+    <a href="#line-cta" class="cta-line">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.271.173-.51.43-.596.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      LINEで無料セミナーに申し込む
+    </a>
+    <p class="cta-note">※ しつこい勧誘は一切ありません</p>
+  </div>
+</section>
+
+<!-- ===== COMMUNITY ===== -->
+<section class="section section--darker">
+  <div class="container">
+    <p class="text-center text-small mb-8">CREATOR'ZZ コミュニティ</p>
+    <h2 class="heading-lg text-center mb-32">
+      ○○○名が学ぶ<br>
+      <span class="text-gradient">AI動画クリエイター</span>コミュニティ
+    </h2>
+
+    <div class="stats-bar mb-32" style="background:transparent;padding:0;">
+      <div class="stats-item">
+        <div class="stats-item__number">○○○+</div>
+        <div class="stats-item__label">コミュニティメンバー</div>
+      </div>
+      <div class="stats-item">
+        <div class="stats-item__number">○○+</div>
+        <div class="stats-item__label">カリキュラム動画本数</div>
+      </div>
+      <div class="stats-item">
+        <div class="stats-item__number">○○%</div>
+        <div class="stats-item__label">受講満足度</div>
+      </div>
+    </div>
+
+    <div class="community-showcase">
+      <div class="community-feature">
+        <div class="community-feature__icon">📚</div>
+        <div>
+          <div class="community-feature__text">体系的なカリキュラム</div>
+          <div class="community-feature__sub">画像生成 → 動画生成 → 音声 → 編集 → 実践まで段階的に学習</div>
+        </div>
+      </div>
+      <div class="community-feature">
+        <div class="community-feature__icon">👥</div>
+        <div>
+          <div class="community-feature__text">仲間と学べるコミュニティ</div>
+          <div class="community-feature__sub">作品共有、情報交換、フィードバック。一人じゃないから続けられる</div>
+        </div>
+      </div>
+      <div class="community-feature">
+        <div class="community-feature__icon">🎯</div>
+        <div>
+          <div class="community-feature__text">プロ講師の直接サポート</div>
+          <div class="community-feature__sub">わからないことはいつでも質問。あなたの作品に個別フィードバック</div>
+        </div>
+      </div>
+      <div class="community-feature">
+        <div class="community-feature__icon">🔄</div>
+        <div>
+          <div class="community-feature__text">常に最新のカリキュラム</div>
+          <div class="community-feature__sub">新ツール・新機能が出るたびにコンテンツをアップデート</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INSTRUCTOR ===== -->
+<section class="section section--dark">
+  <div class="container">
+    <h2 class="heading-md text-center mb-32">講師紹介</h2>
+    <div class="instructor">
+      <div class="instructor__photo">
+        <div class="placeholder placeholder--square" style="border-radius:16px;">講師写真</div>
+      </div>
+      <div>
+        <div class="instructor__name">講師名</div>
+        <div class="instructor__title">CREATOR'ZZ 主宰 / AI動画クリエイター</div>
+        <div class="instructor__bio">
+          ○○○の経歴。AI動画制作の実績○年。企業向けプロモーション動画、MV、SNSコンテンツなど幅広いジャンルで活躍。受講生○○名以上を輩出。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section section--darker">
+  <div class="container">
+    <h2 class="heading-md text-center mb-32">受講者の声</h2>
+
+    <div class="testimonial">
+      <div class="testimonial__header">
+        <div class="testimonial__avatar">👤</div>
+        <div>
+          <div class="testimonial__name">A.Sさん</div>
+          <div class="testimonial__attr">30代・会社員・未経験スタート</div>
+        </div>
+      </div>
+      <div class="testimonial__body">
+        「セミナーで実際にAI動画が作られていく過程を見て衝撃を受けました。自分でもできそうだと感じ、すぐにコミュニティに参加。3ヶ月後には副業として初案件を受注できました。」
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <div class="testimonial__header">
+        <div class="testimonial__avatar">👤</div>
+        <div>
+          <div class="testimonial__name">M.Kさん</div>
+          <div class="testimonial__attr">40代・主婦・副業で活動中</div>
+        </div>
+      </div>
+      <div class="testimonial__body">
+        「子育ての合間に学べるペースが自分に合っていました。コミュニティの仲間に励まされながら続けられています。今では知人の店舗のプロモ動画も制作しています。」
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <div class="testimonial__header">
+        <div class="testimonial__avatar">👤</div>
+        <div>
+          <div class="testimonial__name">T.Yさん</div>
+          <div class="testimonial__attr">20代・フリーランスデザイナー</div>
+        </div>
+      </div>
+      <div class="testimonial__body">
+        「デザインの仕事にAI動画制作を加えたら、提案の幅が一気に広がりました。クライアントからの反応も上々で、単価アップにもつながっています。」
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCHEDULE ===== -->
+<section class="section section--dark">
+  <div class="container">
+    <h2 class="heading-md text-center mb-32">開催スケジュール</h2>
+    <div class="schedule-card">
+      <span class="badge badge--green mb-16">参加費 無料</span>
+      <div class="schedule-card__date">直近開催: ○月○日（○）</div>
+      <div class="schedule-card__time">20:00 〜 21:00（約60分）</div>
+      <div class="schedule-card__info mt-16">
+        <span>オンライン（Zoom）</span>
+        <span>顔出し不要</span>
+        <span>録画配信あり</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BEFORE/AFTER ===== -->
+<section class="section section--darker">
+  <div class="container">
+    <h2 class="heading-md text-center mb-32">セミナー参加前 vs 参加後</h2>
+    <div class="ba-grid" style="max-width:560px;margin:0 auto;">
+      <div class="ba-col ba-col--before">
+        <div class="ba-col__title">Before</div>
+        <ul>
+          <li>AIが何をできるか分からない</li>
+          <li>どのツールを使えばいいか不明</li>
+          <li>情報がバラバラで全体像が見えない</li>
+          <li>本当に稼げるのか不安</li>
+          <li>一人で始める勇気がない</li>
+        </ul>
+      </div>
+      <div class="ba-col ba-col--after">
+        <div class="ba-col__title">After</div>
+        <ul>
+          <li>AI動画制作の全体像が明確に</li>
+          <li>使うべきツールと順番が分かる</li>
+          <li>体系的な学習ロードマップを入手</li>
+          <li>収益化までの具体的な道筋が見える</li>
+          <li>同じ目標の仲間と繋がれる</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="section section--accent">
+  <div class="container text-center">
+    <h2 class="heading-lg mb-16">
+      AI動画クリエイターへの<br>
+      <span class="text-gradient">第一歩</span>を<br>
+      今日踏み出しませんか？
+    </h2>
+    <p class="text-body mb-24" style="max-width:420px;margin-left:auto;margin-right:auto;">
+      60分の無料セミナーで、<br>AI動画制作の可能性を体感してください。
+    </p>
+
+    <a href="#line-cta" class="cta-line">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.271.173-.51.43-.596.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      LINEで無料セミナーに申し込む
+    </a>
+    <p class="cta-note">※ 完全無料・先着○名限定</p>
+
+    <div class="qr-block mt-24">
+      <div class="qr-placeholder">QRコード</div>
+      <div class="qr-text">PCの方は<br>QRコードから<br>友だち追加</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <p>&copy; 2026 CREATOR'ZZ All rights reserved.</p>
+  <p class="mt-8"><a href="#">特定商取引法に基づく表記</a> ｜ <a href="#">プライバシーポリシー</a></p>
+</footer>
+
+<!-- ===== STICKY CTA (mobile) ===== -->
+<div class="sticky-cta">
+  <a href="#line-cta" class="cta-line">
+    <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.271.173-.51.43-.596.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+    無料セミナーに申し込む
+  </a>
+</div>
+
+<script>
+(function(){
+  const end = new Date();
+  end.setDate(end.getDate() + 3);
+  end.setHours(23,59,59,0);
+  function update(){
+    const now = new Date();
+    let diff = Math.max(0, end - now) / 1000;
+    const d = Math.floor(diff / 86400); diff %= 86400;
+    const h = Math.floor(diff / 3600);  diff %= 3600;
+    const m = Math.floor(diff / 60);
+    const s = Math.floor(diff % 60);
+    document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+  }
+  update();
+  setInterval(update, 1000);
+})();
+</script>
+
+</body>
+</html>
